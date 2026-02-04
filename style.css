@@ -14,7 +14,7 @@ body {
     padding: 2rem;
     border-radius: 15px;
     text-align: center;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
     width: 300px;
 }
 
@@ -30,10 +30,25 @@ progress {
 }
 
 /* Colores de las barras */
-progress[value]::-webkit-progress-value { transition: width 0.5s; }
-#bar-hambre::-webkit-progress-value { background-color: #ff6b6b; }   /* Rojo */
-#bar-energia::-webkit-progress-value { background-color: #4ecdc4; }  /* Turquesa */
-#bar-felicidad::-webkit-progress-value { background-color: #ffe66d; } /* Amarillo */
+progress[value]::-webkit-progress-value {
+    transition: width 0.5s;
+}
+
+#bar-hambre::-webkit-progress-value {
+    background-color: #ff6b6b;
+}
+
+/* Rojo */
+#bar-energia::-webkit-progress-value {
+    background-color: #4ecdc4;
+}
+
+/* Turquesa */
+#bar-felicidad::-webkit-progress-value {
+    background-color: #ffe66d;
+}
+
+/* Amarillo */
 
 button {
     background-color: #5f6368;
@@ -46,17 +61,26 @@ button {
     font-size: 1rem;
 }
 
-button:hover { background-color: #70757a; }
-button:active { transform: scale(0.95); }
+button:hover {
+    background-color: #70757a;
+}
+
+button:active {
+    transform: scale(0.95);
+}
 
 /* Agrega esto al final de tu style.css */
 
 .pug-sprite {
-    width: 200px;  /* Esto fuerza el tamaño a 200px */
-    height: auto;  /* Mantiene la proporción correcta */
-    margin: 10px auto; /* Centra la imagen */
+    width: 200px;
+    /* Esto fuerza el tamaño a 200px */
+    height: auto;
+    /* Mantiene la proporción correcta */
+    margin: 10px auto;
+    /* Centra la imagen */
     display: block;
-    image-rendering: pixelated; /* Mantiene el estilo "retro" nítido */
+    image-rendering: pixelated;
+    /* Mantiene el estilo "retro" nítido */
     transition: transform 0.2s;
 }
 
@@ -81,7 +105,8 @@ button:active { transform: scale(0.95); }
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.85); /* Fondo oscuro semitransparente */
+    background-color: rgba(0, 0, 0, 0.85);
+    /* Fondo oscuro semitransparente */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -90,7 +115,8 @@ button:active { transform: scale(0.95); }
 }
 
 .hidden {
-    display: none; /* Esto hace que no se vea mientras juegas */
+    display: none;
+    /* Esto hace que no se vea mientras juegas */
 }
 
 .message-box {
@@ -104,11 +130,13 @@ button:active { transform: scale(0.95); }
 }
 
 .message-box button {
-    background-color: #4ecdc4; /* Color turquesa */
+    background-color: #4ecdc4;
+    /* Color turquesa */
     margin-top: 20px;
     font-size: 1.2rem;
     padding: 10px 30px;
 }
+
 /* La pantalla que cubre todo (Overlay) */
 .overlay {
     position: absolute;
@@ -116,7 +144,8 @@ button:active { transform: scale(0.95); }
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.85); /* Fondo oscuro semitransparente */
+    background-color: rgba(0, 0, 0, 0.85);
+    /* Fondo oscuro semitransparente */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -125,10 +154,109 @@ button:active { transform: scale(0.95); }
 }
 
 .hidden {
-    display: none; /* Esto hace que no se vea mientras juegas */
+    display: none;
+    /* Esto hace que no se vea mientras juegas */
 }
 
-.message-box {
+.message-box {body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #202124;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    touch-action: manipulation; /* Mejora la respuesta táctil */
+}
+
+.game-container {
+    background-color: #303134;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    width: 300px;
+    position: relative; /* ¡ESTO ES IMPORTANTE! Hace que el overlay se quede dentro */
+    overflow: hidden; /* Asegura que nada se salga de los bordes */
+}
+
+.stat-box {
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+progress {
+    width: 100%;
+    height: 20px;
+    border-radius: 5px;
+}
+
+progress[value]::-webkit-progress-value { transition: width 0.5s; }
+#bar-hambre::-webkit-progress-value { background-color: #ff6b6b; }
+#bar-energia::-webkit-progress-value { background-color: #4ecdc4; }
+#bar-felicidad::-webkit-progress-value { background-color: #ffe66d; }
+
+button {
+    background-color: #5f6368;
+    color: white;
+    border: none;
+    padding: 15px 20px; /* Un poco más grandes para dedos de celular */
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    user-select: none; /* Evita que se seleccione el texto al hacer click rápido */
+    -webkit-tap-highlight-color: transparent; /* Quita el brillo azul al tocar en Android */
+}
+
+button:hover { background-color: #70757a; }
+button:active { transform: scale(0.95); }
+
+.pug-sprite {
+    width: 200px;
+    height: auto;
+    margin: 10px auto;
+    display: block;
+    image-rendering: pixelated;
+    transition: transform 0.2s;
+    user-select: none;
+    pointer-events: none; /* Evita que intenten guardar la imagen en el celular */
+}
+
+.pug-sprite:hover { transform: scale(1.1); }
+
+/* Nivel */
+#nivel-display {
+    font-size: 0.6em;
+    background: #444;
+    padding: 2px 8px;
+    border-radius: 10px;
+    vertical-align: middle;
+}
+
+/* Pantalla Final (Overlay) */
+.overlay {
+    position: absolute; /* Se posiciona sobre el .game-container */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(32, 33, 36, 0.95); /* Fondo casi opaco para tapar el juego */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    border-radius: 15px;
+}
+
+.hidden {
+    display: none !important; /* Fuerza a ocultarlo */
+}
+
+.message-box { text-align: center; color: white; padding: 20px; }
+.message-box h2 { font-size: 2rem; margin-bottom: 10px; }
+.message-box button { background-color: #4ecdc4; margin-top: 20px; font-size: 1.2rem; }
     text-align: center;
     color: white;
 }
@@ -139,7 +267,8 @@ button:active { transform: scale(0.95); }
 }
 
 .message-box button {
-    background-color: #4ecdc4; /* Color turquesa */
+    background-color: #4ecdc4;
+    /* Color turquesa */
     margin-top: 20px;
     font-size: 1.2rem;
     padding: 10px 30px;
